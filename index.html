@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 I.E.I.P. N° 18140 - Divino Niño Jesús 🌟</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET Y BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #87CEEB;
+        }
+
+        /* ============================================================ */
+        /* ===== PAISAJE INFANTIL ANIMADO (FONDO COMPLETO) ===== */
+        /* ============================================================ */
+        .paisaje {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(180deg,
+                    #87CEEB 0%,
+                    #98D8C8 45%,
+                    #7EC8A0 55%,
+                    #5DAE7A 65%,
+                    #4A8C5C 75%,
+                    #3D7A4E 100%
+                );
+        }
+
+        .sol {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #FDE047, #F59E0B);
+            border-radius: 50%;
+            box-shadow: 0 0 80px rgba(253, 224, 71, 0.5), 0 0 160px rgba(253, 224, 71, 0.2);
+            animation: solBrilla 3s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+        .sol::after {
+            content: '😊';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5em;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        @keyframes solBrilla {
+            0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 80px rgba(253, 224, 71, 0.5); }
+            100% { transform: scale(1.08) rotate(10deg); box-shadow: 0 0 120px rgba(253, 224, 71, 0.7); }
+        }
+
+        .nube {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50px;
+            z-index: 2;
+            animation: nubeFlota 25s linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+        }
+        .nube::before,
+        .nube::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .nube-1 { width: 160px; height: 50px; top: 50px; left: -200px; animation-duration: 28s; }
+        .nube-1::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+        .nube-1::after { width: 90px; height: 80px; top: -40px; left: 60px; }
+
+        .nube-2 { width: 200px; height: 55px; top: 100px; left: -300px; animation-duration: 35s; animation-delay: 5s; }
+        .nube-2::before { width: 80px; height: 75px; top: -38px; left: 25px; }
+        .nube-2::after { width: 100px; height: 85px; top: -42px; left: 80px; }
+
+        .nube-3 { width: 130px; height: 45px; top: 160px; left: -180px; animation-duration: 22s; animation-delay: 10s; }
+        .nube-3::before { width: 60px; height: 60px; top: -32px; left: 15px; }
+        .nube-3::after { width: 75px; height: 70px; top: -38px; left: 50px; }
+
+        .nube-4 { width: 180px; height: 50px; top: 30px; left: -250px; animation-duration: 30s; animation-delay: 15s; }
+        .nube-4::before { width: 75px; height: 70px; top: -36px; left: 22px; }
+        .nube-4::after { width: 95px; height: 80px; top: -42px; left: 70px; }
+
+        @keyframes nubeFlota {
+            0% { transform: translateX(0); opacity: 0.6; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(calc(100vw + 400px)); opacity: 0.6; }
+        }
+
+        .estrella {
+            position: absolute;
+            color: #FDE047;
+            font-size: 1.8em;
+            animation: estrellaBrilla 2.5s ease-in-out infinite alternate;
+            z-index: 1;
+            text-shadow: 0 0 20px rgba(253, 224, 71, 0.3);
+            user-select: none;
+        }
+        @keyframes estrellaBrilla {
+            0% { transform: scale(0.8) rotate(-10deg); opacity: 0.4; }
+            100% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+        }
+
+        .animal {
+            position: absolute;
+            z-index: 3;
+            font-size: 3em;
+            animation: animalBaila 3s ease-in-out infinite alternate;
+            user-select: none;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            cursor: default;
+        }
+        @keyframes animalBaila {
+            0% { transform: translateY(0) rotate(-5deg) scale(1); }
+            100% { transform: translateY(-20px) rotate(5deg) scale(1.05); }
+        }
+
+        .animal-1 { bottom: 22%; left: 5%; animation-delay: 0s; font-size: 3.5em; }
+        .animal-2 { bottom: 18%; right: 8%; animation-delay: 0.8s; font-size: 3em; }
+        .animal-3 { bottom: 28%; left: 18%; animation-delay: 0.4s; font-size: 2.8em; }
+        .animal-4 { bottom: 15%; right: 22%; animation-delay: 1.2s; font-size: 3.2em; }
+        .animal-5 { bottom: 35%; left: 35%; animation-delay: 0.6s; font-size: 2.5em; }
+        .animal-6 { bottom: 20%; left: 55%; animation-delay: 1s; font-size: 2.8em; }
+        .animal-7 { bottom: 30%; right: 40%; animation-delay: 0.3s; font-size: 2.2em; }
+
+        .nino {
+            position: absolute;
+            z-index: 3;
+            font-size: 3.5em;
+            animation: ninoSalta 2.5s ease-in-out infinite alternate;
+            user-select: none;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            cursor: default;
+        }
+        @keyframes ninoSalta {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-28px) rotate(3deg); }
+        }
+
+        .nino-1 { bottom: 25%; left: 42%; animation-delay: 0.2s; }
+        .nino-2 { bottom: 20%; right: 30%; animation-delay: 0.7s; font-size: 3em; }
+
+        .flor {
+            position: absolute;
+            bottom: 8%;
+            z-index: 2;
+            font-size: 2.2em;
+            animation: florMueve 3s ease-in-out infinite alternate;
+            user-select: none;
+        }
+        @keyframes florMueve {
+            0% { transform: rotate(-12deg) scale(1); }
+            100% { transform: rotate(12deg) scale(1.05); }
+        }
+
+        .flor-1 { left: 3%; animation-delay: 0s; }
+        .flor-2 { left: 10%; animation-delay: 0.5s; }
+        .flor-3 { left: 17%; animation-delay: 1s; }
+        .flor-4 { left: 24%; animation-delay: 0.3s; }
+        .flor-5 { left: 70%; animation-delay: 0.7s; }
+        .flor-6 { left: 77%; animation-delay: 1.2s; }
+        .flor-7 { left: 84%; animation-delay: 0.4s; }
+        .flor-8 { left: 91%; animation-delay: 0.9s; }
+
+        .mariposa {
+            position: absolute;
+            z-index: 4;
+            font-size: 2.2em;
+            animation: mariposaVuela 6s ease-in-out infinite;
+            user-select: none;
+        }
+        @keyframes mariposaVuela {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(90px, -70px) rotate(15deg) scale(1.1); }
+            50% { transform: translate(160px, 25px) rotate(-10deg) scale(0.9); }
+            75% { transform: translate(70px, -45px) rotate(10deg) scale(1.05); }
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+
+        .mariposa-1 { top: 15%; left: 15%; animation-duration: 8s; }
+        .mariposa-2 { top: 25%; right: 20%; animation-duration: 7s; animation-delay: 2s; }
+        .mariposa-3 { top: 10%; left: 50%; animation-duration: 9s; animation-delay: 4s; }
+
+        .arcoiris {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 650px;
+            height: 300px;
+            border-radius: 50% 50% 0 0;
+            background: conic-gradient(from 0deg,
+                    rgba(255,0,0,0.12) 0deg 20deg,
+                    rgba(255,165,0,0.12) 20deg 40deg,
+                    rgba(255,255,0,0.12) 40deg 60deg,
+                    rgba(0,255,0,0.12) 60deg 80deg,
+                    rgba(0,0,255,0.12) 80deg 100deg,
+                    rgba(75,0,130,0.12) 100deg 120deg,
+                    rgba(238,130,238,0.12) 120deg 140deg
+                );
+            opacity: 0.5;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ============================================================ */
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        /* ============================================================ */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .institutional-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+            border: 3px solid rgba(255,255,255,0.6);
+            position: relative;
+            transition: all 0.3s;
+        }
+        .institutional-header:hover {
+            box-shadow: 0 12px 50px rgba(0,0,0,0.15);
+        }
+        .institutional-header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25px;
+            right: 25px;
+            height: 4px;
+            background: linear-gradient(90deg, #F59E0B, #FDE047, #F59E0B);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .header-logo {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #F59E0B;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .header-logo:hover {
+            transform: scale(1.05);
+            border-color: #FDE047;
+        }
+        .header-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .header-logo .placeholder { font-size: 2.8em; }
+
+        .header-info {
+            flex: 1;
+        }
+        .header-info .institucion-nombre {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #1a472a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header-info .institucion-nombre .highlight {
+            color: #F59E0B;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 2px 14px;
+            border-radius: 50px;
+        }
+        .header-info .institucion-lema {
+            color: #666;
+            font-size: 1em;
+            margin-top: 2px;
+        }
+        .header-info .institucion-lema .icon { color: #ef4444; animation: latido 1.5s infinite; }
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .header-info .institucion-ubigeo {
+            color: #999;
+            font-size: 0.8em;
+            margin-top: 2px;
+        }
+
+        .header-badge {
+            background: linear-gradient(135deg, #1a472a, #2d8b4e);
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.75em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #FDE047;
+            box-shadow: 0 4px 15px rgba(45, 139, 78, 0.3);
+            animation: pulse-badge 2s infinite;
+        }
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .header-badge .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.7); }
+        }
+
+        /* ===== BOTÓN SALIR GLOBAL ===== */
+        .btn-salir-global {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: linear-gradient(135deg, #fc8181, #f56565);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 28px;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(245, 101, 101, 0.4);
+            transition: all 0.3s;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-salir-global:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(245, 101, 101, 0.5);
+        }
+        .btn-salir-global:active {
+            transform: scale(0.95);
+        }
+        .btn-salir-global i {
+            font-size: 1.2em;
+        }
+        .btn-salir-global.visible {
+            display: flex;
+        }
+
+        /* ===== LOGIN ===== */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 75vh;
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            border-radius: 35px;
+            padding: 45px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.4);
+            position: relative;
+            transition: all 0.3s;
+        }
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+        }
+        .login-card::before {
+            content: '🌈';
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            font-size: 3.5em;
+            opacity: 0.15;
+            transform: rotate(25deg);
+        }
+        .login-card::after {
+            content: '🦄';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            font-size: 3em;
+            opacity: 0.12;
+            transform: rotate(-20deg);
+        }
+
+        .login-card .login-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            overflow: hidden;
+            border: 4px solid #F59E0B;
+            background: white;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2);
+        }
+        .login-card .login-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .login-card h2 {
+            color: #1a472a;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        .login-card .login-sub {
+            color: #888;
+            font-size: 0.9em;
+            margin: 5px 0 22px;
+        }
+        .login-card .login-sub strong { color: #2d8b4e; }
+
+        .login-card .input-group {
+            position: relative;
+            margin: 15px 0;
+        }
+        .login-card .input-group .icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.2em;
+        }
+        .login-card .input-group input {
+            width: 100%;
+            padding: 15px 18px 15px 52px;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            font-size: 1.05em;
+            font-family: 'Comic Neue', cursive;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        .login-card .input-group input:focus {
+            border-color: #2d8b4e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(45, 139, 78, 0.12);
+            background: white;
+        }
+        .login-card .error-msg {
+            color: #ef4444;
+            font-size: 0.9em;
+            margin: 10px 0;
+            display: none;
+            background: #fee2e2;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+        .login-card .error-msg.show { display: block; }
+
+        .login-card .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .login-card .btn-primary {
+            background: linear-gradient(135deg, #2d8b4e, #1a472a);
+            color: white;
+            box-shadow: 0 4px 20px rgba(45, 139, 78, 0.25);
+        }
+        .login-card .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(45, 139, 78, 0.35);
+        }
+        .login-card .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #e2e8f0;
+        }
+        .login-card .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        .login-card .divider {
+            margin: 22px 0;
+            position: relative;
+            text-align: center;
+        }
+        .login-card .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e2e8f0;
+        }
+        .login-card .divider span {
+            background: white;
+            padding: 0 18px;
+            position: relative;
+            color: #aaa;
+            font-size: 0.85em;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 16px;
+            font-size: 0.9em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn:hover { transform: translateY(-3px); }
+        .btn:active { transform: translateY(0px) scale(0.98); }
+        .btn-primary { background: linear-gradient(135deg, #2d8b4e, #1a472a); color: white; }
+        .btn-primary:hover { box-shadow: 0 8px 28px rgba(45, 139, 78, 0.35); }
+        .btn-success { background: linear-gradient(135deg, #48bb78, #38a169); color: white; }
+        .btn-success:hover { box-shadow: 0 8px 28px rgba(72, 187, 120, 0.35); }
+        .btn-danger { background: linear-gradient(135deg, #fc8181, #f56565); color: white; }
+        .btn-danger:hover { box-shadow: 0 8px 28px rgba(252, 129, 129, 0.35); }
+        .btn-warning { background: linear-gradient(135deg, #F59E0B, #FDE047); color: #1a472a; }
+        .btn-warning:hover { box-shadow: 0 8px 28px rgba(245, 158, 11, 0.35); }
+        .btn-secondary { background: #f1f5f9; color: #334155; border: 2px solid #e2e8f0; }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-outline { background: transparent; border: 2px solid #2d8b4e; color: #2d8b4e; }
+        .btn-outline:hover { background: #2d8b4e; color: white; }
+        .btn-sm { padding: 6px 16px; font-size: 0.8em; }
+        .btn-xs { padding: 4px 12px; font-size: 0.7em; }
+
+        /* ===== ADMIN BAR ===== */
+        .admin-bar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 18px 28px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.4);
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        .admin-bar.active { display: flex; }
+        .admin-bar .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .admin-bar .admin-info .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2d8b4e, #1a472a);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            border: 2px solid #FDE047;
+        }
+        .admin-bar .admin-info .admin-title {
+            font-weight: 700;
+            color: #1a472a;
+            font-size: 1.1em;
+        }
+        .admin-bar .admin-info .admin-title span { color: #F59E0B; }
+        .admin-bar .admin-info .admin-sub {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        /* ===== DASHBOARD STATS ===== */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 22px 28px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            position: relative;
+            cursor: default;
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 45px rgba(0,0,0,0.12);
+            background: rgba(255,255,255,0.98);
+        }
+        .stat-card .stat-icon {
+            font-size: 2.2em;
+            opacity: 0.12;
+            position: absolute;
+            right: 18px;
+            top: 18px;
+        }
+        .stat-card .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #1a472a;
+        }
+        .stat-card .stat-label {
+            color: #888;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        .stat-card .stat-trend {
+            font-size: 0.75em;
+            color: #48bb78;
+            background: #f0fdf4;
+            padding: 2px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* ===== ÁREAS ===== */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section-title h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .section-title h2 .badge {
+            background: #FDE047;
+            color: #1a472a;
+            font-size: 0.45em;
+            padding: 4px 16px;
+            border-radius: 50px;
+            vertical-align: middle;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(253, 224, 71, 0.3);
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+        .area-card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.4s;
+            position: relative;
+            cursor: default;
+        }
+        .area-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 14px 45px rgba(0,0,0,0.12);
+            background: rgba(255,255,255,0.98);
+        }
+        .area-card .area-emoji {
+            font-size: 3.5em;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.05));
+        }
+        .area-card .area-name {
+            font-weight: 700;
+            color: #1a472a;
+            font-size: 1.1em;
+        }
+        .area-card .area-count {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 2px;
+        }
+        .area-card .area-actions {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .area-card .area-status {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .area-card .area-status.active { background: #48bb78; }
+        .area-card .area-status.inactive { background: #ccc; }
+        .area-card .area-progress {
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .area-card .area-progress .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        /* ===== PANEL ADMIN ===== */
+        .panel-admin {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            display: none;
+            margin-top: 22px;
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-admin.active { display: block; }
+        .panel-admin .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .panel-admin .panel-header h3 {
+            font-size: 1.3em;
+            color: #1a472a;
+        }
+        .panel-admin .panel-header h3 span { color: #F59E0B; }
+
+        .problema-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            border-left: 5px solid #2d8b4e;
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        .problema-item:hover {
+            background: #f1f5f9;
+            transform: translateX(4px);
+        }
+        .problema-item .problema-info { flex: 1; }
+        .problema-item .problema-info .titulo {
+            font-weight: 700;
+            color: #1a472a;
+            font-size: 1.05em;
+        }
+        .problema-item .problema-info .detalles {
+            font-size: 0.85em;
+            color: #999;
+        }
+        .problema-item .problema-info .tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .problema-item .problema-info .tags .tag {
+            font-size: 0.65em;
+            padding: 3px 14px;
+            border-radius: 50px;
+            background: #e2e8f0;
+            color: #666;
+            font-weight: 600;
+        }
+        .problema-item .problema-info .tags .tag.dificil { background: #fed7d7; color: #742a2a; }
+        .problema-item .problema-info .tags .tag.medio { background: #fefcbf; color: #744210; }
+        .problema-item .problema-info .tags .tag.facil { background: #c6f6d5; color: #22543d; }
+
+        /* ===== PANEL ALUMNOS ===== */
+        .alumno-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 8px;
+            border-left: 5px solid #F59E0B;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        .alumno-item:hover {
+            background: #f1f5f9;
+            transform: translateX(4px);
+        }
+        .alumno-item .alumno-info { flex: 1; }
+        .alumno-item .alumno-info .nombre {
+            font-weight: 700;
+            color: #1a472a;
+            font-size: 1.05em;
+        }
+        .alumno-item .alumno-info .detalles {
+            font-size: 0.85em;
+            color: #666;
+        }
+        .alumno-item .alumno-info .medallas {
+            display: flex;
+            gap: 4px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .alumno-item .alumno-info .medallas .medalla {
+            font-size: 0.8em;
+            background: #e2e8f0;
+            padding: 2px 10px;
+            border-radius: 50px;
+        }
+
+        /* ===== JUEGO ===== */
+        .juego-container {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            display: none;
+            margin-top: 22px;
+            animation: slideUp 0.4s ease;
+        }
+        .juego-container.active { display: block; }
+        .juego-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .juego-header .juego-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .juego-header .juego-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05em;
+            color: #666;
+        }
+        .juego-header .juego-stats .stat .icon { font-size: 1.3em; }
+        .juego-header .juego-stats .stat .value {
+            font-weight: 700;
+            color: #1a472a;
+            font-size: 1.1em;
+        }
+        .juego-header .juego-nivel {
+            background: linear-gradient(135deg, #F59E0B, #FDE047);
+            color: #1a472a;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1em;
+            box-shadow: 0 2px 15px rgba(245, 158, 11, 0.25);
+        }
+        .juego-header .juego-salir {
+            background: #fc8181;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Comic Neue', cursive;
+        }
+        .juego-header .juego-salir:hover { transform: scale(1.05); }
+
+        .problema-card {
+            background: #f8fafc;
+            border-radius: 22px;
+            padding: 32px;
+            border: 2px dashed #e2e8f0;
+        }
+        .problema-card .problema-titulo {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #1a472a;
+            margin-bottom: 12px;
+        }
+        .problema-card .problema-enunciado {
+            font-size: 1.15em;
+            padding: 24px;
+            background: white;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 2px solid #e2e8f0;
+            color: #444;
+            line-height: 1.6;
+        }
+        .opciones-grid {
+            display: grid;
+            gap: 12px;
+        }
+        .opciones-grid.col-2 { grid-template-columns: 1fr 1fr; }
+        .opciones-grid.col-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .opciones-grid.col-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        .opciones-grid.col-6 { grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; }
+        .opcion-btn {
+            padding: 16px 22px;
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.05em;
+            text-align: center;
+            font-weight: 700;
+            color: #333;
+        }
+        .opcion-btn:hover:not(:disabled) {
+            border-color: #2d8b4e;
+            background: #f0fdf4;
+            transform: scale(1.04);
+        }
+        .opcion-btn.correcta {
+            border-color: #48bb78;
+            background: #c6f6d5;
+            color: #22543d;
+            animation: popCorrect 0.4s ease;
+        }
+        @keyframes popCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .opcion-btn.incorrecta {
+            border-color: #fc8181;
+            background: #fed7d7;
+            color: #742a2a;
+            animation: shake 0.4s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .opcion-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .input-respuesta {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1em;
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: 'Comic Neue', cursive;
+            transition: all 0.3s;
+        }
+        .input-respuesta:focus {
+            border-color: #2d8b4e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(45, 139, 78, 0.12);
+        }
+        .feedback-box {
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            font-size: 1.15em;
+            text-align: center;
+            display: none;
+            font-weight: 700;
+        }
+        .feedback-box.exito {
+            display: block;
+            background: #c6f6d5;
+            color: #22543d;
+            border: 3px solid #48bb78;
+            animation: popCorrect 0.4s ease;
+        }
+        .feedback-box.error {
+            display: block;
+            background: #fed7d7;
+            color: #742a2a;
+            border: 3px solid #fc8181;
+            animation: shake 0.4s ease;
+        }
+
+        /* ===== RESULTADOS ===== */
+        .resultados-container {
+            display: none;
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            margin-top: 22px;
+            animation: slideUp 0.6s ease;
+        }
+        .resultados-container.active { display: block; }
+        .resultados-container .result-icon {
+            font-size: 5em;
+            margin-bottom: 18px;
+            animation: bounce-result 1.8s infinite;
+        }
+        @keyframes bounce-result {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-18px) scale(1.05); }
+        }
+        .resultados-container .result-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1a472a;
+        }
+        .resultados-container .result-sub {
+            color: #888;
+            font-size: 1.1em;
+            margin-top: 4px;
+        }
+        .resultados-container .result-score {
+            font-size: 4.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #F59E0B, #FDE047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0;
+        }
+        .resultados-container .result-details {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+        }
+        .resultados-container .result-details .item { text-align: center; }
+        .resultados-container .result-details .item .number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1a472a;
+        }
+        .resultados-container .result-details .item .label {
+            font-size: 0.85em;
+            color: #999;
+        }
+        .resultados-container .result-medallas {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+        .resultados-container .result-medallas .medalla {
+            background: #f8fafc;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 700;
+            border: 2px solid #e2e8f0;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+            animation: modalIn 0.4s ease;
+            border: 3px solid #FDE047;
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.9) rotate(-3deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .modal-content .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #FDE047;
+        }
+        .modal-content .modal-header h2 {
+            font-size: 1.4em;
+            color: #1a472a;
+        }
+        .modal-content .modal-header .close {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #ccc;
+            transition: all 0.3s;
+        }
+        .modal-content .modal-header .close:hover {
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+        .modal-content .form-group {
+            margin-bottom: 20px;
+        }
+        .modal-content .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+        .modal-content .form-group input,
+        .modal-content .form-group textarea,
+        .modal-content .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1em;
+            font-family: 'Comic Neue', cursive;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        .modal-content .form-group input:focus,
+        .modal-content .form-group textarea:focus,
+        .modal-content .form-group select:focus {
+            border-color: #2d8b4e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(45, 139, 78, 0.12);
+            background: white;
+        }
+        .modal-content .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .modal-content .help-text {
+            font-size: 0.85em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 45px;
+            padding: 24px;
+            text-align: center;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #888;
+            font-size: 0.9em;
+        }
+        .footer .footer-brand {
+            font-weight: 700;
+            color: #1a472a;
+        }
+        .footer .footer-heart { color: #ef4444; animation: latido 1.5s infinite; display: inline-block; }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .toast {
+            padding: 16px 28px;
+            border-radius: 18px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+            animation: slideIn 0.4s ease;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1em;
+            border: 2px solid rgba(255,255,255,0.15);
+        }
+        .toast.success { background: linear-gradient(135deg, #48bb78, #38a169); }
+        .toast.error { background: linear-gradient(135deg, #fc8181, #f56565); }
+        .toast.warning { background: linear-gradient(135deg, #F59E0B, #FDE047); color: #1a472a; }
+        .toast.info { background: linear-gradient(135deg, #2d8b4e, #1a472a); }
+        @keyframes slideIn {
+            from { transform: translateX(100%) scale(0.9); opacity: 0; }
+            to { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container { padding: 14px; }
+            .institutional-header { padding: 18px 22px; flex-direction: column; text-align: center; gap: 12px; }
+            .header-info .institucion-nombre { font-size: 1.2em; justify-content: center; }
+            .header-badge { font-size: 0.65em; padding: 8px 18px; }
+            .dashboard-stats { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .area-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .opciones-grid.col-2,
+            .opciones-grid.col-3,
+            .opciones-grid.col-4,
+            .opciones-grid.col-6 { grid-template-columns: 1fr 1fr; }
+            .modal-content { padding: 28px; }
+            .modal-content .form-row { grid-template-columns: 1fr; }
+            .login-card { padding: 32px; }
+            .admin-bar { flex-direction: column; text-align: center; }
+            .juego-header .juego-stats { gap: 18px; }
+            .resultados-container .result-details { gap: 25px; }
+            .sol { width: 60px; height: 60px; top: 15px; right: 20px; }
+            .sol::after { font-size: 1.6em; }
+            .animal { font-size: 2em !important; }
+            .nino { font-size: 2.5em !important; }
+            .arcoiris { width: 350px; height: 160px; top: 80px; }
+            .mariposa { font-size: 1.5em; }
+            .flor { font-size: 1.6em; }
+            .nube-1, .nube-2, .nube-3, .nube-4 { transform: scale(0.7); }
+            .btn-salir-global {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px 20px;
+                font-size: 0.85em;
+            }
+        }
+        @media (max-width: 480px) {
+            .dashboard-stats { grid-template-columns: 1fr; }
+            .area-grid { grid-template-columns: 1fr; }
+            .opciones-grid.col-2,
+            .opciones-grid.col-3,
+            .opciones-grid.col-4,
+            .opciones-grid.col-6 { grid-template-columns: 1fr; }
+            .stat-card .stat-number { font-size: 1.8em; }
+            .sol { width: 45px; height: 45px; }
+            .sol::after { font-size: 1.2em; }
+            .animal { font-size: 1.5em !important; }
+            .nino { font-size: 2em !important; }
+            .arcoiris { width: 250px; height: 120px; top: 100px; }
+            .btn-salir-global {
+                bottom: 10px;
+                right: 10px;
+                padding: 10px 16px;
+                font-size: 0.75em;
+            }
+            .btn-salir-global span { display: none; }
+        }
+
+        /* ===== UTILIDADES ===== */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mb-10 { margin-bottom: 10px; }
+        .mb-20 { margin-bottom: 20px; }
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-10 { gap: 10px; }
+        .gap-15 { gap: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- ===== PAISAJE INFANTIL ANIMADO ===== -->
+    <!-- ============================================================ -->
+    <div class="paisaje">
+        <div class="sol"></div>
+        <div class="arcoiris"></div>
+
+        <div class="nube nube-1"></div>
+        <div class="nube nube-2"></div>
+        <div class="nube nube-3"></div>
+        <div class="nube nube-4"></div>
+
+        <div class="estrella" style="top:8%; left:5%; font-size:1.2em;">⭐</div>
+        <div class="estrella" style="top:12%; left:20%; font-size:0.9em; animation-delay:0.5s;">🏠</div>
+        <div class="estrella" style="top:6%; left:35%; font-size:1em; animation-delay:1s;">⭐</div>
+        <div class="estrella" style="top:10%; left:55%; font-size:0.8em; animation-delay:0.3s;">⭐</div>
+        <div class="estrella" style="top:5%; left:75%; font-size:1.1em; animation-delay:0.7s;">⭐</div>
+        <div class="estrella" style="top:15%; left:90%; font-size:0.7em; animation-delay:1.2s;">⭐</div>
+        <div class="estrella" style="top:20%; left:45%; font-size:0.6em; animation-delay:0.9s;">⭐</div>
+
+        <div class="mariposa mariposa-1">🦋</div>
+        <div class="mariposa mariposa-2">🦋</div>
+        <div class="mariposa mariposa-3">🦋</div>
+
+        <div class="animal animal-1">🐶</div>
+        <div class="animal animal-2">🐱</div>
+        <div class="animal animal-3">🐰</div>
+        <div class="animal animal-4">🐼</div>
+        <div class="animal animal-5">🐨</div>
+        <div class="animal animal-6">🦊</div>
+        <div class="animal animal-7">🐻</div>
+
+        <div class="nino nino-1">🧒</div>
+        <div class="nino nino-2">👧</div>
+
+        <div class="flor flor-1">🌸</div>
+        <div class="flor flor-2">🌺</div>
+        <div class="flor flor-3">🌻</div>
+        <div class="flor flor-4">🌷</div>
+        <div class="flor flor-5">🌸</div>
+        <div class="flor flor-6">🌺</div>
+        <div class="flor flor-7">🌻</div>
+        <div class="flor flor-8">🌷</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== BOTÓN SALIR GLOBAL ===== -->
+    <!-- ============================================================ -->
+    <button class="btn-salir-global" id="btnSalirGlobal" onclick="salirGlobal()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Salir</span>
+    </button>
+
+    <!-- ============================================================ -->
+    <!-- ===== TOAST ===== -->
+    <!-- ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================ -->
+    <!-- ===== CONTENEDOR PRINCIPAL ===== -->
+    <!-- ============================================================ -->
+    <div class="container">
+
+        <!-- ===== HEADER INSTITUCIONAL ===== -->
+        <header class="institutional-header">
+            <div class="header-logo">
+                <img src="img/img.png" alt="Logo" id="logoInstitucion" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="placeholder" style="display:none;">🏫</div>
+            </div>
+            <div class="header-info">
+                <div class="institucion-nombre">
+                    I.E.I.P. N° 18140 - <span class="highlight">CHOCTA</span>
+                    <span style="font-size:0.6em; background:#FDE047; padding:2px 12px; border-radius:50px; color:#1a472a;">🌟</span>
+                </div>
+                <div class="institucion-lema">
+                    <span class="icon">❤️</span> "DIVINO NIÑO JESÚS" <span class="icon">❤️</span>
+                    <span style="color:#bbb; font-size:0.9em;">| Aprendiendo con alegría</span>
+                </div>
+                <div class="institucion-ubigeo">
+                    <i class="fas fa-map-marker-alt"></i> Chocta - Amazonas | <i class="fas fa-graduation-cap"></i> Educación Primaria
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="dot"></span>
+                🌟 Aprendiendo juntos
+            </div>
+        </header>
+
+        <!-- ===== LOGIN ===== -->
+        <div id="loginContainer">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <div class="login-logo">
+                        <img src="img/img.png" alt="Logo" onerror="this.style.display='none'">
+                    </div>
+                    <h2>👨‍🏫 Acceso Administrador</h2>
+                    <p class="login-sub">
+                        I.E.I.P. N° 18140 - <strong>CHOCTA</strong><br>
+                        "Divino Niño Jesús"
+                    </p>
+                    <div class="input-group">
+                        <span class="icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="passwordInput" placeholder="🔑 Contraseña" onkeydown="if(event.key==='Enter') loginAdmin()">
+                    </div>
+                    <div class="error-msg" id="loginError">
+                        <i class="fas fa-exclamation-circle"></i> Contraseña incorrecta. Intenta de nuevo.
+                    </div>
+                    <button class="btn btn-primary" onclick="loginAdmin()">
+                        <i class="fas fa-sign-in-alt"></i> Entrar como Admin
+                    </button>
+                    <div class="divider"><span>o</span></div>
+                    <button class="btn btn-secondary" onclick="modoAlumno()">
+                        <i class="fas fa-user-graduate"></i> Entrar como Alumno
+                    </button>
+                    <div style="margin-top:15px; font-size:0.8em; color:#ccc;">
+                        <i class="fas fa-info-circle"></i> Contraseña por defecto: <strong>profesor2024</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CONTENIDO PRINCIPAL ===== -->
+        <div id="mainContent" style="display:none;">
+
+            <!-- ===== ADMIN BAR ===== -->
+            <div class="admin-bar" id="adminBar">
+                <div class="admin-info">
+                    <div class="avatar">A</div>
+                    <div>
+                        <div class="admin-title">👨‍🏫 <span>Modo Administrador</span></div>
+                        <div class="admin-sub">I.E.I.P. N° 18140 - CHOCTA | Divino Niño Jesús</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-warning" onclick="verEstadisticas()">
+                        <i class="fas fa-chart-bar"></i> Estadísticas
+                    </button>
+                    <button class="btn btn-sm btn-primary" onclick="verAlumnos()">
+                        <i class="fas fa-users"></i> Alumnos
+                    </button>
+                    <button class="btn btn-sm btn-outline" onclick="exportarDatos()">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="importarDatos()">
+                        <i class="fas fa-upload"></i> Importar
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="salirGlobal()">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== DASHBOARD STATS ===== -->
+            <div class="dashboard-stats" id="dashboardStats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                    <div class="stat-number" id="totalProblemas">0</div>
+                    <div class="stat-label">📚 Problemas</div>
+                    <div class="stat-trend"><i class="fas fa-arrow-up"></i> Activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="stat-number" id="totalAreas">0</div>
+                    <div class="stat-label">📂 Áreas</div>
+                    <div class="stat-trend"><i class="fas fa-star"></i> Disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" id="totalAlumnos">0</div>
+                    <div class="stat-label">👨‍🎓 Alumnos</div>
+                    <div class="stat-trend"><i class="fas fa-graduation-cap"></i> Aprendiendo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="stat-number" id="totalPartidas">0</div>
+                    <div class="stat-label">🎮 Partidas</div>
+                    <div class="stat-trend"><i class="fas fa-fire"></i> Jugadas</div>
+                </div>
+            </div>
+
+            <!-- ===== ÁREAS ===== -->
+            <div class="section-title">
+                <h2>📚 Áreas de Aprendizaje <span class="badge">⭐ Activas</span></h2>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;" id="adminButtons" style="display:none;">
+                    <button class="btn btn-sm btn-success" onclick="abrirModalNuevoProblema()">
+                        <i class="fas fa-plus"></i> Nuevo Problema
+                    </button>
+                    <button class="btn btn-sm btn-warning" onclick="abrirModalNuevaArea()">
+                        <i class="fas fa-folder-plus"></i> Nueva Área
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="limpiarDatos()">
+                        <i class="fas fa-broom"></i> Limpiar Todo
+                    </button>
+                </div>
+            </div>
+
+            <div class="area-grid" id="areaGrid"></div>
+
+            <!-- ===== PANEL ADMIN - PROBLEMAS ===== -->
+            <div class="panel-admin" id="panelAdmin">
+                <div class="panel-header">
+                    <h3>📝 Problemas de <span id="areaNombrePanel"></span></h3>
+                    <button class="btn btn-sm btn-secondary" onclick="document.getElementById('panelAdmin').classList.remove('active')">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                </div>
+                <div id="problemasLista"></div>
+            </div>
+
+            <!-- ===== PANEL ALUMNOS ===== -->
+            <div class="panel-admin" id="panelAlumnos">
+                <div class="panel-header">
+                    <h3>👨‍🎓 <span>Lista de Alumnos</span></h3>
+                    <button class="btn btn-sm btn-secondary" onclick="document.getElementById('panelAlumnos').classList.remove('active')">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                </div>
+                <div id="alumnosLista"></div>
+            </div>
+
+            <!-- ===== JUEGO ===== -->
+            <div class="juego-container" id="juegoContainer">
+                <div class="juego-header">
+                    <div class="juego-stats">
+                        <div class="stat">
+                            <span class="icon">⭐</span>
+                            <span class="value" id="puntosJuego">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="icon">✅</span>
+                            <span class="value" id="aciertosJuego">0</span>
+                            <span style="color:#ccc;">/ <span id="totalJuego">0</span></span>
+                        </div>
+                        <div class="stat">
+                            <span class="icon">📊</span>
+                            <span class="value" id="progresoJuego">0%</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <span class="juego-nivel" id="nivelJuego">🌟 Nivel 1</span>
+                        <button class="juego-salir" onclick="salirJuego()">
+                            <i class="fas fa-sign-out-alt"></i> Salir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="problema-card" id="problemaCard">
+                    <div class="problema-titulo" id="tituloProblema">📌 Título del problema</div>
+                    <div class="problema-enunciado" id="enunciadoProblema">Enunciado del problema</div>
+                    <div id="respuestaContainer"></div>
+                    <div class="feedback-box" id="feedbackContainer"></div>
+                    <button class="btn btn-primary" id="btnSiguiente" style="display:none; width:100%;" onclick="siguienteProblema()">
+                        <i class="fas fa-arrow-right"></i> Siguiente problema
+                    </button>
+                </div>
+
+                <button class="btn btn-danger" style="margin-top:18px; width:100%;" onclick="terminarJuego()">
+                    <i class="fas fa-flag-checkered"></i> Terminar y ver calificación
+                </button>
+            </div>
+
+            <!-- ===== RESULTADOS ===== -->
+            <div class="resultados-container" id="resultadosFinales">
+                <div class="result-icon" id="resultIcon">🏆</div>
+                <div class="result-title" id="resultTitle">¡Partida finalizada!</div>
+                <div class="result-sub" id="resultSub">Excelente trabajo</div>
+                <div class="result-score" id="resultScore">100%</div>
+                <div class="result-details" id="resultDetails">
+                    <div class="item">
+                        <div class="number" id="resultAciertos">0</div>
+                        <div class="label">✅ Aciertos</div>
+                    </div>
+                    <div class="item">
+                        <div class="number" id="resultPuntaje">0</div>
+                        <div class="label">⭐ Puntos</div>
+                    </div>
+                    <div class="item">
+                        <div class="number" id="resultNivel">1</div>
+                        <div class="label">📚 Nivel</div>
+                    </div>
+                </div>
+                <div class="result-medallas" id="resultMedallas"></div>
+                <button class="btn btn-success" onclick="volverMenu()" style="margin-top:18px;">
+                    <i class="fas fa-home"></i> Volver al menú
+                </button>
+            </div>
+
+            <!-- ===== FOOTER ===== -->
+            <footer class="footer">
+                <p>
+                    <span class="footer-brand">I.E.I.P. N° 18140 - CHOCTA</span>
+                    <span class="footer-heart">❤️</span> "Divino Niño Jesús"
+                </p>
+                <p style="margin-top:4px; font-size:0.8em; color:#bbb;">
+                    <i class="fas fa-copyright"></i> <span id="footerYear">2026</span> - Todos los derechos reservados
+                </p>
+                <p style="margin-top:4px; font-size:0.8em; color:#ccc;">
+                    🌟 ¡Aprender es una aventura divertida! 🌟
+                </p>
+            </footer>
+
+        </div><!-- /mainContent -->
+    </div><!-- /container -->
+
+    <!-- ============================================================ -->
+    <!-- ===== MODALES ===== -->
+    <!-- ============================================================ -->
+
+    <!-- Modal: Nuevo Problema -->
+    <div class="modal-overlay" id="modalProblema">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProblemaTitle"><i class="fas fa-plus-circle"></i> Nuevo Problema</h2>
+                <button class="close" onclick="cerrarModal('modalProblema')"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="formProblema" onsubmit="guardarProblema(event)">
+                <input type="hidden" id="editProblemaIndex" value="-1">
+                <input type="hidden" id="editArea" value="">
+
+                <div class="form-group">
+                    <label><i class="fas fa-layer-group"></i> Área</label>
+                    <select id="problemaArea" required>
+                        <option value="">Selecciona un área...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Título</label>
+                    <input type="text" id="problemaTitulo" placeholder="Ej: Suma de manzanas" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Enunciado</label>
+                    <textarea id="problemaEnunciado" rows="3" placeholder="Escribe el problema..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-list"></i> Tipo de respuesta</label>
+                        <select id="problemaTipo" onchange="cambiarTipoRespuesta()">
+                            <option value="numero">🔢 Número</option>
+                            <option value="texto">📝 Texto</option>
+                            <option value="seleccion">🎯 Selección múltiple</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-signal"></i> Dificultad</label>
+                        <select id="problemaDificultad">
+                            <option value="facil">😊 Fácil</option>
+                            <option value="medio" selected>🤔 Medio</option>
+                            <option value="dificil">😤 Difícil</option>
+                            <option value="experto">🧠 Experto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" id="grupoRespuestaNumero">
+                    <label><i class="fas fa-hashtag"></i> Respuesta correcta (número)</label>
+                    <input type="number" id="problemaRespuestaNumero" placeholder="Ej: 8">
+                </div>
+
+                <div class="form-group hidden" id="grupoRespuestaTexto">
+                    <label><i class="fas fa-font"></i> Respuesta correcta (texto)</label>
+                    <input type="text" id="problemaRespuestaTexto" placeholder="Ej: feliz">
+                </div>
+
+                <div class="form-group hidden" id="grupoRespuestaSeleccion">
+                    <label><i class="fas fa-list-ul"></i> Opciones (separadas por | )</label>
+                    <input type="text" id="problemaOpciones" placeholder="Ej: Rojo|Azul|Verde|Amarillo" 
+                           oninput="actualizarContadorOpciones()">
+                    <div class="help-text" id="contadorOpciones">2 opciones (mínimo) - Puedes agregar hasta 6 opciones</div>
+                    <label style="margin-top:10px;"><i class="fas fa-check-circle"></i> Opción correcta</label>
+                    <input type="text" id="problemaRespuestaSeleccion" placeholder="Ej: Azul">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-star"></i> Puntos extra</label>
+                    <input type="number" id="problemaPuntosExtra" value="0">
+                </div>
+
+                <button type="submit" class="btn btn-success" style="width:100%;">
+                    <i class="fas fa-save"></i> Guardar Problema
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Nueva Área -->
+    <div class="modal-overlay" id="modalArea">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-folder-plus"></i> Nueva Área</h2>
+                <button class="close" onclick="cerrarModal('modalArea')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="guardarArea(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Clave (identificador)</label>
+                    <input type="text" id="areaClave" placeholder="Ej: arte" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Nombre</label>
+                    <input type="text" id="areaNombre" placeholder="Ej: Arte y Cultura" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-smile"></i> Emoji</label>
+                    <input type="text" id="areaEmoji" placeholder="Ej: 🎨" value="📚">
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">
+                    <i class="fas fa-plus"></i> Crear Área
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Estadísticas -->
+    <div class="modal-overlay" id="modalEstadisticas">
+        <div class="modal-content" style="max-width:720px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-bar"></i> Estadísticas del Sistema</h2>
+                <button class="close" onclick="cerrarModal('modalEstadisticas')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="contenidoEstadisticas"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Alumno -->
+    <div class="modal-overlay" id="modalEditarAlumno">
+        <div class="modal-content" style="max-width:500px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Editar Alumno</h2>
+                <button class="close" onclick="cerrarModal('modalEditarAlumno')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="guardarEdicionAlumno(event)">
+                <input type="hidden" id="editAlumnoNombre">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nuevo nombre</label>
+                    <input type="text" id="editAlumnoNuevoNombre" placeholder="Nuevo nombre del alumno" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-star"></i> Puntaje total</label>
+                    <input type="number" id="editAlumnoPuntaje" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-level-up-alt"></i> Nivel</label>
+                    <input type="number" id="editAlumnoNivel" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-gamepad"></i> Partidas jugadas</label>
+                    <input type="number" id="editAlumnoPartidas" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-medal"></i> Medallas (separadas por coma)</label>
+                    <input type="text" id="editAlumnoMedallas" placeholder="Ej: 🏅 Perfecto, 🔥 Racha de Oro">
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Nombre Alumno -->
+    <div class="modal-overlay" id="modalNombre">
+        <div class="modal-content" style="max-width:440px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-graduate"></i> ¡Hola! ¿Cómo te llamas?</h2>
+                <button class="close" onclick="cerrarModal('modalNombre')"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="text-align:center; padding:10px 0;">
+                <div style="width:80px; height:80px; border-radius:50%; overflow:hidden; margin:0 auto 15px; border:4px solid #F59E0B; box-shadow:0 4px 20px rgba(245,158,11,0.2);">
+                    <img src="img/img.png" style="width:100%; height:100%; object-fit:cover;" alt="Logo" onerror="this.style.display='none'">
+                </div>
+                <p style="color:#1a472a; font-weight:700; font-size:1.1em;">
+                    I.E.I.P. N° 18140 - CHOCTA
+                </p>
+                <p style="color:#888; font-size:0.95em; margin-bottom:18px;">
+                    ❤️ "Divino Niño Jesús" ❤️
+                </p>
+                <input type="text" id="nombreAlumno" placeholder="✏️ Escribe tu nombre..." 
+                       style="width:100%; padding:15px; border:3px solid #FDE047; border-radius:16px; font-size:1.1em; font-family:'Comic Neue',cursive; background:#f8fafc;"
+                       onkeydown="if(event.key==='Enter') iniciarJuego()">
+                <button class="btn btn-success" style="margin-top:18px; width:100%; font-size:1.1em;" onclick="iniciarJuego()">
+                    <i class="fas fa-play"></i> ¡Jugar!
+                </button>
+                <p style="margin-top:12px; font-size:0.8em; color:#ccc;">
+                    <i class="fas fa-info-circle"></i> Tu progreso se guardará automáticamente
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // ===== CONFIGURACIÓN =====
+        // ============================================================
+        const ADMIN_PASSWORD = "profesor2024";
+        const AREAS_DEFAULT = {
+            matematicas: { emoji: "🔢", nombre: "Matemáticas", problemas: [] },
+            lenguaje: { emoji: "📚", nombre: "Lenguaje", problemas: [] },
+            ciencias: { emoji: "🔬", nombre: "Ciencias", problemas: [] },
+            sociales: { emoji: "🌎", nombre: "Sociales", problemas: [] },
+            ingles: { emoji: "🇬🇧", nombre: "Inglés", problemas: [] }
+        };
+
+        // ===== ESTADO =====
+        let areas = {};
+        let alumnos = {};
+        let esAdmin = false;
+        let areaSeleccionada = null;
+        let alumnoActual = null;
+        let modoAlumnoActivo = false;
+
+        let juego = {
+            nombre: "",
+            problemas: [],
+            indice: 0,
+            aciertos: 0,
+            puntaje: 0,
+            nivel: 1,
+            respondido: false,
+            total: 0
+        };
+
+        // ===== TOAST =====
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%) scale(0.9)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ===== FUNCIONES DE CARGA/GUARDADO =====
+        function cargarDatos() {
+            let data = localStorage.getItem('areas_aprendizaje');
+            if (data) {
+                areas = JSON.parse(data);
+            } else {
+                areas = JSON.parse(JSON.stringify(AREAS_DEFAULT));
+                areas.matematicas.problemas = [
+                    { id: 1, titulo: "Suma de manzanas", enunciado: "Si tienes 5 manzanas y te dan 3 más, ¿cuántas tienes?", respuesta: { tipo: "numero", correcta: 8 }, dificultad: "facil", puntos_extra: 0, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 },
+                    { id: 2, titulo: "Resta de caramelos", enunciado: "Tienes 10 caramelos y comes 4, ¿cuántos te quedan?", respuesta: { tipo: "numero", correcta: 6 }, dificultad: "facil", puntos_extra: 0, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 },
+                    { id: 3, titulo: "Multiplicación de lápices", enunciado: "Tienes 4 cajas con 6 lápices cada una. ¿Cuántos lápices tienes en total?", respuesta: { tipo: "numero", correcta: 24 }, dificultad: "medio", puntos_extra: 2, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 }
+                ];
+                areas.lenguaje.problemas = [
+                    { id: 1, titulo: "Sinónimo de alegre", enunciado: "¿Cuál es el sinónimo de 'alegre'?", respuesta: { tipo: "seleccion", opciones: ["Triste", "Feliz", "Enojado", "Cansado"], correcta: "Feliz" }, dificultad: "medio", puntos_extra: 0, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 },
+                    { id: 2, titulo: "Antónimo de grande", enunciado: "¿Cuál es el antónimo de 'grande'?", respuesta: { tipo: "seleccion", opciones: ["Pequeño", "Enorme", "Gigante", "Alto"], correcta: "Pequeño" }, dificultad: "facil", puntos_extra: 0, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 }
+                ];
+                areas.ciencias.problemas = [
+                    { id: 1, titulo: "Animales mamíferos", enunciado: "¿Cuál de estos es un mamífero?", respuesta: { tipo: "seleccion", opciones: ["Pez", "Ave", "Perro", "Reptil"], correcta: "Perro" }, dificultad: "medio", puntos_extra: 0, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 },
+                    { id: 2, titulo: "Estados del agua", enunciado: "¿Cuál de estos NO es un estado del agua?", respuesta: { tipo: "seleccion", opciones: ["Sólido", "Líquido", "Gaseoso", "Plasma"], correcta: "Plasma" }, dificultad: "dificil", puntos_extra: 3, activo: true, veces_usado: 0, aciertos: 0, fallos: 0 }
+                ];
+                guardarDatos();
+            }
+            cargarAlumnos();
+        }
+
+        function guardarDatos() {
+            localStorage.setItem('areas_aprendizaje', JSON.stringify(areas));
+        }
+
+        function cargarAlumnos() {
+            const data = localStorage.getItem('alumnos_aprendizaje');
+            if (data) {
+                alumnos = JSON.parse(data);
+            } else {
+                alumnos = {};
+                localStorage.setItem('alumnos_aprendizaje', JSON.stringify(alumnos));
+            }
+        }
+
+        function guardarAlumnos() {
+            localStorage.setItem('alumnos_aprendizaje', JSON.stringify(alumnos));
+        }
+
+        // ===== SALIR GLOBAL =====
+        function salirGlobal() {
+            if (juego.nombre && document.getElementById('juegoContainer').classList.contains('active')) {
+                if (!confirm('⚠️ Estás en medio de una partida. ¿Seguro que quieres salir? Perderás tu progreso.')) {
+                    return;
+                }
+            }
+            if (confirm('¿Estás seguro que deseas salir de la plataforma?')) {
+                location.reload();
+            }
+        }
+
+        // ===== MOSTRAR BOTÓN SALIR =====
+        function mostrarBotonSalir(mostrar) {
+            const btn = document.getElementById('btnSalirGlobal');
+            if (mostrar) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        }
+
+        // ===== LIMPIAR DATOS COMPLETO =====
+        function limpiarDatos() {
+            if (!esAdmin) return;
+            if (confirm('⚠️ ¿Eliminar TODOS los problemas de TODAS las áreas? Los alumnos y su progreso se conservarán.')) {
+                for (let clave in areas) {
+                    areas[clave].problemas = [];
+                }
+                guardarDatos();
+                renderAreas();
+                actualizarEstadisticas();
+                document.getElementById('panelAdmin').classList.remove('active');
+                showToast('🧹 Todos los problemas han sido eliminados. Los alumnos conservan su progreso.', 'warning');
+            }
+        }
+
+        // ===== LOGIN =====
+        function loginAdmin() {
+            const pass = document.getElementById('passwordInput').value;
+            if (pass === ADMIN_PASSWORD) {
+                esAdmin = true;
+                modoAlumnoActivo = false;
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('adminBar').classList.add('active');
+                document.getElementById('adminButtons').style.display = 'flex';
+                mostrarBotonSalir(true);
+                renderAreas();
+                actualizarEstadisticas();
+                document.getElementById('loginError').classList.remove('show');
+                showToast('✅ ¡Bienvenido administrador!', 'success');
+            } else {
+                document.getElementById('loginError').classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+                showToast('❌ Contraseña incorrecta', 'error');
+            }
+        }
+
+        function modoAlumno() {
+            esAdmin = false;
+            modoAlumnoActivo = true;
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('adminBar').classList.remove('active');
+            document.getElementById('adminButtons').style.display = 'none';
+            mostrarBotonSalir(true);
+            renderAreas();
+            actualizarEstadisticas();
+            document.getElementById('modalNombre').classList.add('active');
+            document.getElementById('nombreAlumno').value = '';
+            setTimeout(() => document.getElementById('nombreAlumno').focus(), 100);
+        }
+
+        // ===== SALIR DEL JUEGO =====
+        function salirJuego() {
+            if (confirm('¿Estás seguro que quieres salir de la partida? Perderás tu progreso actual.')) {
+                document.getElementById('juegoContainer').classList.remove('active');
+                document.getElementById('resultadosFinales').classList.remove('active');
+                showToast('👋 Has salido de la partida', 'info');
+                renderAreas();
+                actualizarEstadisticas();
+            }
+        }
+
+        // ===== INICIAR JUEGO =====
+        function iniciarJuego() {
+            const nombre = document.getElementById('nombreAlumno').value.trim();
+            if (!nombre) {
+                showToast('❌ Escribe tu nombre', 'error');
+                return;
+            }
+            juego.nombre = nombre;
+            alumnoActual = nombre;
+            document.getElementById('modalNombre').classList.remove('active');
+
+            if (!alumnos[nombre]) {
+                alumnos[nombre] = { 
+                    puntaje_total: 0, 
+                    nivel: 1, 
+                    partidas: 0, 
+                    medallas: [],
+                    fecha_registro: new Date().toLocaleString()
+                };
+                guardarAlumnos();
+                showToast(`👋 ¡Bienvenido ${nombre}!`, 'success');
+            } else {
+                showToast(`👋 ¡Hola de nuevo ${nombre}!`, 'info');
+            }
+            actualizarEstadisticas();
+            renderAreas();
+        }
+
+        // ===== JUGAR ÁREA =====
+        function jugarArea(clave) {
+            const area = areas[clave];
+            if (!area.problemas || area.problemas.length === 0) {
+                showToast('😅 No hay problemas en esta área. El administrador debe agregar problemas.', 'warning');
+                return;
+            }
+            let problemasJuego = area.problemas.filter(p => p.activo !== false);
+            if (problemasJuego.length === 0) {
+                showToast('😅 No hay problemas activos en esta área.', 'warning');
+                return;
+            }
+            problemasJuego = problemasJuego.sort(() => Math.random() - 0.5).slice(0, 12);
+
+            juego.problemas = problemasJuego;
+            juego.indice = 0;
+            juego.aciertos = 0;
+            juego.puntaje = 0;
+            juego.respondido = false;
+            juego.total = problemasJuego.length;
+            juego.nivel = alumnos[juego.nombre]?.nivel || 1;
+
+            document.getElementById('juegoContainer').classList.add('active');
+            document.getElementById('resultadosFinales').classList.remove('active');
+            document.getElementById('panelAdmin').classList.remove('active');
+            document.getElementById('panelAlumnos').classList.remove('active');
+
+            mostrarProblema();
+        }
+
+        // ===== CONTADOR DE OPCIONES =====
+        function actualizarContadorOpciones() {
+            const input = document.getElementById('problemaOpciones');
+            const contador = document.getElementById('contadorOpciones');
+            const opciones = input.value.split('|').filter(s => s.trim() !== '');
+            const count = opciones.length;
+            
+            if (count === 0) {
+                contador.textContent = '2 opciones (mínimo) - Puedes agregar hasta 6 opciones';
+                contador.style.color = '#aaa';
+            } else if (count < 2) {
+                contador.textContent = `⚠️ ${count} opción - Necesitas al menos 2 opciones`;
+                contador.style.color = '#ef4444';
+            } else if (count <= 6) {
+                contador.textContent = `✅ ${count} opciones - Puedes agregar hasta 6 opciones`;
+                contador.style.color = '#48bb78';
+            } else {
+                contador.textContent = `⚠️ ${count} opciones - Máximo 6 opciones permitidas`;
+                contador.style.color = '#ef4444';
+            }
+        }
+
+        // ===== MOSTRAR PROBLEMA =====
+        function mostrarProblema() {
+            if (juego.indice >= juego.problemas.length) {
+                terminarJuego();
+                return;
+            }
+
+            const problema = juego.problemas[juego.indice];
+            juego.respondido = false;
+
+            document.getElementById('tituloProblema').textContent = `${juego.indice + 1}. ${problema.titulo}`;
+            document.getElementById('enunciadoProblema').textContent = problema.enunciado;
+            document.getElementById('puntosJuego').textContent = juego.puntaje;
+            document.getElementById('aciertosJuego').textContent = juego.aciertos;
+            document.getElementById('totalJuego').textContent = juego.total;
+            document.getElementById('progresoJuego').textContent = Math.round((juego.indice / juego.total) * 100) + '%';
+            document.getElementById('nivelJuego').textContent = `🌟 Nivel ${juego.nivel}`;
+            document.getElementById('btnSiguiente').style.display = 'none';
+            document.getElementById('feedbackContainer').className = 'feedback-box';
+            document.getElementById('feedbackContainer').textContent = '';
+
+            const container = document.getElementById('respuestaContainer');
+            container.innerHTML = '';
+
+            const tipo = problema.respuesta.tipo;
+
+            if (tipo === 'seleccion') {
+                const opciones = problema.respuesta.opciones;
+                const div = document.createElement('div');
+                
+                let gridClass = 'opciones-grid';
+                if (opciones.length <= 2) gridClass += ' col-2';
+                else if (opciones.length <= 3) gridClass += ' col-3';
+                else if (opciones.length <= 4) gridClass += ' col-4';
+                else gridClass += ' col-6';
+                div.className = gridClass;
+                
+                opciones.forEach((opcion) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opcion-btn';
+                    btn.textContent = opcion;
+                    btn.onclick = () => responderSeleccion(opcion, btn);
+                    div.appendChild(btn);
+                });
+                container.appendChild(div);
+            } else if (tipo === 'numero') {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'input-respuesta';
+                input.placeholder = '✏️ Escribe tu respuesta...';
+                input.id = 'respuestaInput';
+                container.appendChild(input);
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-success';
+                btn.innerHTML = '<i class="fas fa-check"></i> Responder';
+                btn.style.width = '100%';
+                btn.style.marginTop = '12px';
+                btn.onclick = responderNumero;
+                container.appendChild(btn);
+                setTimeout(() => input.focus(), 100);
+            } else {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'input-respuesta';
+                input.placeholder = '✏️ Escribe tu respuesta...';
+                input.id = 'respuestaInput';
+                container.appendChild(input);
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-success';
+                btn.innerHTML = '<i class="fas fa-check"></i> Responder';
+                btn.style.width = '100%';
+                btn.style.marginTop = '12px';
+                btn.onclick = responderTexto;
+                container.appendChild(btn);
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        // ===== RESPONDER =====
+        function responderSeleccion(respuesta, btn) {
+            if (juego.respondido) return;
+            const problema = juego.problemas[juego.indice];
+            const esCorrecto = respuesta === problema.respuesta.correcta;
+
+            document.querySelectorAll('.opcion-btn').forEach(b => b.disabled = true);
+            document.querySelectorAll('.opcion-btn').forEach(b => {
+                if (b.textContent === problema.respuesta.correcta) b.classList.add('correcta');
+                else if (b === btn && !esCorrecto) b.classList.add('incorrecta');
+            });
+            procesarRespuesta(esCorrecto);
+        }
+
+        function responderNumero() {
+            if (juego.respondido) return;
+            const input = document.getElementById('respuestaInput');
+            const respuesta = parseFloat(input.value);
+            if (isNaN(respuesta)) {
+                showToast('❌ Ingresa un número válido', 'error');
+                return;
+            }
+            const problema = juego.problemas[juego.indice];
+            const esCorrecto = respuesta === problema.respuesta.correcta;
+            procesarRespuesta(esCorrecto);
+        }
+
+        function responderTexto() {
+            if (juego.respondido) return;
+            const input = document.getElementById('respuestaInput');
+            const respuesta = input.value.trim().toLowerCase();
+            if (!respuesta) {
+                showToast('❌ Escribe una respuesta', 'error');
+                return;
+            }
+            const problema = juego.problemas[juego.indice];
+            const esCorrecto = respuesta === problema.respuesta.correcta.toLowerCase();
+            procesarRespuesta(esCorrecto);
+        }
+
+        function procesarRespuesta(esCorrecto) {
+            juego.respondido = true;
+            const problema = juego.problemas[juego.indice];
+            const puntos = esCorrecto ? 10 + (problema.puntos_extra || 0) : 0;
+
+            const feedback = document.getElementById('feedbackContainer');
+
+            if (esCorrecto) {
+                juego.aciertos++;
+                juego.puntaje += puntos;
+                problema.veces_usado = (problema.veces_usado || 0) + 1;
+                problema.aciertos = (problema.aciertos || 0) + 1;
+                feedback.className = 'feedback-box exito';
+                feedback.innerHTML = `🎉 ¡Excelente! +${puntos} puntos ⭐`;
+                showToast('✅ ¡Respuesta correcta!', 'success');
+            } else {
+                problema.veces_usado = (problema.veces_usado || 0) + 1;
+                problema.fallos = (problema.fallos || 0) + 1;
+                let correcta = problema.respuesta.correcta;
+                if (problema.respuesta.tipo === 'seleccion') correcta = problema.respuesta.correcta;
+                feedback.className = 'feedback-box error';
+                feedback.innerHTML = `😅 La respuesta correcta era: <strong>${correcta}</strong>`;
+                showToast('❌ Respuesta incorrecta', 'error');
+            }
+
+            document.getElementById('puntosJuego').textContent = juego.puntaje;
+            document.getElementById('aciertosJuego').textContent = juego.aciertos;
+            document.getElementById('progresoJuego').textContent = Math.round(((juego.indice + 1) / juego.total) * 100) + '%';
+
+            const nuevoNivel = 1 + Math.floor(juego.puntaje / 50);
+            if (nuevoNivel > juego.nivel) {
+                juego.nivel = nuevoNivel;
+                document.getElementById('nivelJuego').textContent = `🌟 Nivel ${juego.nivel}`;
+                showToast(`🎊 ¡SUBISTE DE NIVEL! Nivel ${juego.nivel}`, 'success');
+            }
+
+            document.getElementById('btnSiguiente').style.display = 'block';
+            guardarDatos();
+        }
+
+        function siguienteProblema() {
+            juego.indice++;
+            mostrarProblema();
+        }
+
+        function terminarJuego() {
+            const total = juego.total;
+            const porcentaje = Math.round((juego.aciertos / total) * 100);
+
+            const alumno = alumnos[juego.nombre];
+            if (alumno) {
+                alumno.puntaje_total = (alumno.puntaje_total || 0) + juego.puntaje;
+                alumno.partidas = (alumno.partidas || 0) + 1;
+                alumno.nivel = Math.max(alumno.nivel || 1, juego.nivel);
+
+                if (porcentaje === 100 && total >= 3) {
+                    if (!alumno.medallas) alumno.medallas = [];
+                    if (!alumno.medallas.includes('🏅 Perfecto')) alumno.medallas.push('🏅 Perfecto');
+                }
+                if (juego.aciertos >= 8) {
+                    if (!alumno.medallas) alumno.medallas = [];
+                    if (!alumno.medallas.includes('🔥 Racha de Oro')) alumno.medallas.push('🔥 Racha de Oro');
+                }
+                if (juego.puntaje >= 80 && porcentaje >= 70) {
+                    if (!alumno.medallas) alumno.medallas = [];
+                    if (!alumno.medallas.includes('🌟 Estrella Brillante')) alumno.medallas.push('🌟 Estrella Brillante');
+                }
+                guardarAlumnos();
+                actualizarEstadisticas();
+            }
+
+            document.getElementById('juegoContainer').classList.remove('active');
+            const resultados = document.getElementById('resultadosFinales');
+            resultados.classList.add('active');
+
+            let icono = '🏆', mensaje = '';
+            if (porcentaje === 100) { icono = '🌟'; mensaje = '¡PERFECTO! Eres un genio absoluto 🎉'; }
+            else if (porcentaje >= 80) { icono = '⭐'; mensaje = '¡Excelente! Muy buen trabajo 👏'; }
+            else if (porcentaje >= 60) { icono = '👍'; mensaje = '¡Bien hecho! Sigue practicando 💪'; }
+            else if (porcentaje >= 40) { icono = '📖'; mensaje = 'Puedes mejorar, repasa los temas 🤔'; }
+            else { icono = '💪'; mensaje = 'No te rindas, pide ayuda al docente 🤗'; }
+
+            document.getElementById('resultIcon').textContent = icono;
+            document.getElementById('resultTitle').textContent = `¡Partida finalizada, ${juego.nombre}!`;
+            document.getElementById('resultSub').textContent = mensaje;
+            document.getElementById('resultScore').textContent = porcentaje + '%';
+            document.getElementById('resultAciertos').textContent = `${juego.aciertos} de ${total}`;
+            document.getElementById('resultPuntaje').textContent = juego.puntaje;
+            document.getElementById('resultNivel').textContent = juego.nivel;
+
+            const medallasContainer = document.getElementById('resultMedallas');
+            medallasContainer.innerHTML = '';
+            if (alumno?.medallas?.length > 0) {
+                alumno.medallas.forEach(m => {
+                    const span = document.createElement('span');
+                    span.className = 'medalla';
+                    span.textContent = m;
+                    medallasContainer.appendChild(span);
+                });
+            }
+
+            showToast(`📊 Calificación: ${porcentaje}%`, 'info');
+        }
+
+        function volverMenu() {
+            document.getElementById('juegoContainer').classList.remove('active');
+            document.getElementById('resultadosFinales').classList.remove('active');
+            renderAreas();
+            actualizarEstadisticas();
+        }
+
+        // ===== RENDERIZAR ÁREAS =====
+        function renderAreas() {
+            const grid = document.getElementById('areaGrid');
+            grid.innerHTML = '';
+            let totalProblemas = 0;
+            let totalActivos = 0;
+
+            for (let [clave, area] of Object.entries(areas)) {
+                const total = area.problemas ? area.problemas.length : 0;
+                const activos = area.problemas ? area.problemas.filter(p => p.activo !== false).length : 0;
+                totalProblemas += total;
+                totalActivos += activos;
+
+                const card = document.createElement('div');
+                card.className = 'area-card';
+
+                let acciones = '';
+                if (esAdmin) {
+                    acciones = `
+                        <div class="area-actions">
+                            <button class="btn btn-xs btn-primary" onclick="verProblemasArea('${clave}')"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-xs btn-danger" onclick="eliminarArea('${clave}')"><i class="fas fa-trash"></i></button>
+                            <button class="btn btn-xs btn-success" onclick="agregarProblemaEjemplo('${clave}')"><i class="fas fa-plus"></i> Ejemplo</button>
+                        </div>
+                    `;
+                } else {
+                    const puedeJugar = activos > 0;
+                    acciones = `
+                        <div class="area-actions">
+                            <button class="btn btn-xs ${puedeJugar ? 'btn-success' : 'btn-secondary'}" onclick="${puedeJugar ? `jugarArea('${clave}')` : ''}" ${!puedeJugar ? 'disabled' : ''}>
+                                <i class="fas fa-play"></i> ${puedeJugar ? 'Jugar' : 'Sin problemas'}
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const progreso = total > 0 ? Math.round((activos / total) * 100) : 0;
+
+                card.innerHTML = `
+                    <span class="area-status ${activos > 0 ? 'active' : 'inactive'}"></span>
+                    <span class="area-emoji">${area.emoji || '📚'}</span>
+                    <div class="area-name">${area.nombre}</div>
+                    <div class="area-count">${activos} problemas activos (${total} total)</div>
+                    <div class="area-progress"><div class="bar" style="width:${progreso}%;"></div></div>
+                    ${acciones}
+                `;
+                grid.appendChild(card);
+            }
+
+            document.getElementById('totalProblemas').textContent = totalProblemas;
+            document.getElementById('totalAreas').textContent = Object.keys(areas).length;
+        }
+
+        // ===== AGREGAR PROBLEMA DE EJEMPLO =====
+        function agregarProblemaEjemplo(clave) {
+            if (!esAdmin) return;
+            const ejemplos = [
+                { titulo: "Suma de números", enunciado: "¿Cuánto es 5 + 3?", respuesta: { tipo: "numero", correcta: 8 }, dificultad: "facil" },
+                { titulo: "Resta de números", enunciado: "¿Cuánto es 10 - 4?", respuesta: { tipo: "numero", correcta: 6 }, dificultad: "facil" },
+                { titulo: "Multiplicación", enunciado: "¿Cuánto es 4 x 6?", respuesta: { tipo: "numero", correcta: 24 }, dificultad: "medio" },
+                { titulo: "Sinónimo de feliz", enunciado: "¿Cuál es el sinónimo de 'feliz'?", respuesta: { tipo: "seleccion", opciones: ["Triste", "Alegre", "Enojado", "Cansado"], correcta: "Alegre" }, dificultad: "medio" },
+                { titulo: "Color del cielo", enunciado: "¿De qué color es el cielo en un día despejado?", respuesta: { tipo: "seleccion", opciones: ["Rojo", "Azul", "Verde", "Amarillo"], correcta: "Azul" }, dificultad: "facil" }
+            ];
+            const ejemplo = ejemplos[Math.floor(Math.random() * ejemplos.length)];
+            const problema = {
+                id: areas[clave].problemas.length + 1,
+                titulo: ejemplo.titulo,
+                enunciado: ejemplo.enunciado,
+                respuesta: ejemplo.respuesta,
+                dificultad: ejemplo.dificultad,
+                puntos_extra: 0,
+                activo: true,
+                veces_usado: 0,
+                aciertos: 0,
+                fallos: 0,
+                fecha_creacion: new Date().toLocaleString()
+            };
+            areas[clave].problemas.push(problema);
+            guardarDatos();
+            renderAreas();
+            verProblemasArea(clave);
+            showToast(`✅ Problema de ejemplo agregado a ${areas[clave].nombre}`, 'success');
+        }
+
+        // ===== PANEL ADMIN - PROBLEMAS =====
+        function verProblemasArea(clave) {
+            if (!esAdmin) return;
+            areaSeleccionada = clave;
+            const area = areas[clave];
+            const panel = document.getElementById('panelAdmin');
+            panel.classList.add('active');
+            document.getElementById('panelAlumnos').classList.remove('active');
+
+            document.getElementById('areaNombrePanel').textContent = `${area.emoji} ${area.nombre}`;
+
+            const lista = document.getElementById('problemasLista');
+            lista.innerHTML = '';
+
+            if (!area.problemas || area.problemas.length === 0) {
+                lista.innerHTML = `<div style="text-align:center;color:#ccc;padding:40px;">
+                    <i class="fas fa-inbox" style="font-size:3em;display:block;margin-bottom:12px;"></i>
+                    No hay problemas en esta área
+                    <br><br>
+                    <button class="btn btn-sm btn-success" onclick="agregarProblemaEjemplo('${clave}')">
+                        <i class="fas fa-plus"></i> Agregar ejemplo
+                    </button>
+                </div>`;
+                return;
+            }
+
+            area.problemas.forEach((p, index) => {
+                const div = document.createElement('div');
+                div.className = 'problema-item';
+                const tipo = p.respuesta ? p.respuesta.tipo : 'texto';
+                const tagClass = p.dificultad || 'medio';
+                const numOpciones = tipo === 'seleccion' ? (p.respuesta.opciones?.length || 0) : 0;
+
+                div.innerHTML = `
+                    <div class="problema-info">
+                        <div class="titulo">${p.activo !== false ? '✅' : '❌'} ${p.titulo}</div>
+                        <div class="detalles">${p.enunciado.substring(0, 70)}${p.enunciado.length > 70 ? '...' : ''}</div>
+                        <div class="tags">
+                            <span class="tag">${tipo}</span>
+                            <span class="tag ${tagClass}">${p.dificultad}</span>
+                            ${numOpciones > 0 ? `<span class="tag">${numOpciones} opciones</span>` : ''}
+                            ${p.veces_usado ? `<span class="tag">Usos: ${p.veces_usado}</span>` : ''}
+                            ${p.aciertos ? `<span class="tag">Aciertos: ${p.aciertos}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="acciones" style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-xs btn-warning" onclick="editarProblema('${clave}', ${index})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-xs btn-danger" onclick="eliminarProblema('${clave}', ${index})"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-xs btn-success" onclick="duplicarProblema('${clave}', ${index})"><i class="fas fa-copy"></i></button>
+                        <button class="btn btn-xs btn-secondary" onclick="toggleActivoProblema('${clave}', ${index})">
+                            ${p.activo !== false ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'}
+                        </button>
+                    </div>
+                `;
+                lista.appendChild(div);
+            });
+        }
+
+        function toggleActivoProblema(clave, index) {
+            const p = areas[clave].problemas[index];
+            p.activo = p.activo === false ? true : false;
+            guardarDatos();
+            verProblemasArea(clave);
+            renderAreas();
+            showToast(p.activo ? '✅ Problema activado' : '⏸️ Problema desactivado', 'info');
+        }
+
+        // ===== CRUD PROBLEMAS =====
+        function abrirModalNuevoProblema() {
+            if (!esAdmin) return;
+            document.getElementById('modalProblemaTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Nuevo Problema';
+            document.getElementById('editProblemaIndex').value = '-1';
+            document.getElementById('formProblema').reset();
+
+            const select = document.getElementById('problemaArea');
+            select.innerHTML = '<option value="">Selecciona un área...</option>';
+            for (let [clave, area] of Object.entries(areas)) {
+                const opt = document.createElement('option');
+                opt.value = clave;
+                opt.textContent = `${area.emoji} ${area.nombre}`;
+                select.appendChild(opt);
+            }
+            select.disabled = false;
+            document.getElementById('modalProblema').classList.add('active');
+            cambiarTipoRespuesta();
+            actualizarContadorOpciones();
+        }
+
+        function editarProblema(clave, index) {
+            if (!esAdmin) return;
+            const p = areas[clave].problemas[index];
+
+            document.getElementById('modalProblemaTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Problema';
+            document.getElementById('editProblemaIndex').value = index;
+            document.getElementById('editArea').value = clave;
+
+            const select = document.getElementById('problemaArea');
+            select.innerHTML = '';
+            for (let [c, area] of Object.entries(areas)) {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = `${area.emoji} ${area.nombre}`;
+                if (c === clave) opt.selected = true;
+                select.appendChild(opt);
+            }
+            select.disabled = true;
+
+            document.getElementById('problemaTitulo').value = p.titulo;
+            document.getElementById('problemaEnunciado').value = p.enunciado;
+            document.getElementById('problemaTipo').value = p.respuesta?.tipo || 'texto';
+            document.getElementById('problemaDificultad').value = p.dificultad || 'medio';
+            document.getElementById('problemaPuntosExtra').value = p.puntos_extra || 0;
+
+            cambiarTipoRespuesta();
+            if (p.respuesta) {
+                if (p.respuesta.tipo === 'numero') {
+                    document.getElementById('problemaRespuestaNumero').value = p.respuesta.correcta;
+                } else if (p.respuesta.tipo === 'texto') {
+                    document.getElementById('problemaRespuestaTexto').value = p.respuesta.correcta;
+                } else if (p.respuesta.tipo === 'seleccion') {
+                    document.getElementById('problemaOpciones').value = p.respuesta.opciones.join('|');
+                    document.getElementById('problemaRespuestaSeleccion').value = p.respuesta.correcta;
+                    actualizarContadorOpciones();
+                }
+            }
+
+            document.getElementById('modalProblema').classList.add('active');
+        }
+
+        function guardarProblema(e) {
+            e.preventDefault();
+            if (!esAdmin) return;
+
+            const areaClave = document.getElementById('problemaArea').value;
+            if (!areaClave) { showToast('❌ Selecciona un área', 'error'); return; }
+
+            const editIndex = parseInt(document.getElementById('editProblemaIndex').value);
+            const titulo = document.getElementById('problemaTitulo').value.trim();
+            const enunciado = document.getElementById('problemaEnunciado').value.trim();
+            const tipo = document.getElementById('problemaTipo').value;
+            const dificultad = document.getElementById('problemaDificultad').value;
+            const puntos_extra = parseInt(document.getElementById('problemaPuntosExtra').value) || 0;
+
+            let respuesta = { tipo: tipo };
+            if (tipo === 'numero') {
+                respuesta.correcta = parseFloat(document.getElementById('problemaRespuestaNumero').value);
+                if (isNaN(respuesta.correcta)) { showToast('❌ Ingresa un número válido', 'error'); return; }
+            } else if (tipo === 'texto') {
+                respuesta.correcta = document.getElementById('problemaRespuestaTexto').value.trim().toLowerCase();
+                if (!respuesta.correcta) { showToast('❌ Ingresa una respuesta válida', 'error'); return; }
+            } else if (tipo === 'seleccion') {
+                const opciones = document.getElementById('problemaOpciones').value.split('|').map(s => s.trim()).filter(s => s !== '');
+                if (opciones.length < 2) { 
+                    showToast('❌ Ingresa al menos 2 opciones separadas por |', 'error'); 
+                    return; 
+                }
+                if (opciones.length > 6) {
+                    showToast('❌ Máximo 6 opciones permitidas', 'error');
+                    return;
+                }
+                respuesta.opciones = opciones;
+                respuesta.correcta = document.getElementById('problemaRespuestaSeleccion').value.trim();
+                if (!respuesta.correcta || !opciones.includes(respuesta.correcta)) {
+                    showToast('❌ La opción correcta debe estar en la lista', 'error');
+                    return;
+                }
+            }
+
+            const problema = {
+                id: editIndex === -1 ? (areas[areaClave].problemas.length + 1) : areas[areaClave].problemas[editIndex].id,
+                titulo, enunciado, respuesta, dificultad, puntos_extra,
+                activo: true, veces_usado: 0, aciertos: 0, fallos: 0,
+                fecha_creacion: new Date().toLocaleString()
+            };
+
+            if (editIndex === -1) {
+                areas[areaClave].problemas.push(problema);
+                showToast('✅ Problema creado exitosamente', 'success');
+            } else {
+                areas[areaClave].problemas[editIndex] = problema;
+                showToast('✅ Problema actualizado', 'success');
+            }
+
+            guardarDatos();
+            renderAreas();
+            if (areaClave === areaSeleccionada) verProblemasArea(areaClave);
+            actualizarEstadisticas();
+
+            document.getElementById('modalProblema').classList.remove('active');
+            document.getElementById('problemaArea').disabled = false;
+        }
+
+        function eliminarProblema(clave, index) {
+            if (!esAdmin) return;
+            if (confirm('⚠️ ¿Seguro que quieres eliminar este problema?')) {
+                areas[clave].problemas.splice(index, 1);
+                guardarDatos();
+                renderAreas();
+                verProblemasArea(clave);
+                actualizarEstadisticas();
+                showToast('🗑️ Problema eliminado', 'info');
+            }
+        }
+
+        function duplicarProblema(clave, index) {
+            if (!esAdmin) return;
+            const original = areas[clave].problemas[index];
+            const copia = JSON.parse(JSON.stringify(original));
+            copia.id = areas[clave].problemas.length + 1;
+            copia.titulo = copia.titulo + ' (Copia)';
+            copia.veces_usado = 0;
+            copia.aciertos = 0;
+            copia.fallos = 0;
+            areas[clave].problemas.push(copia);
+            guardarDatos();
+            renderAreas();
+            verProblemasArea(clave);
+            actualizarEstadisticas();
+            showToast('📋 Problema duplicado', 'success');
+        }
+
+        // ===== GESTIÓN ÁREAS =====
+        function abrirModalNuevaArea() {
+            if (!esAdmin) return;
+            document.getElementById('modalArea').classList.add('active');
+            document.getElementById('areaClave').value = '';
+            document.getElementById('areaNombre').value = '';
+            document.getElementById('areaEmoji').value = '📚';
+        }
+
+        function guardarArea(e) {
+            e.preventDefault();
+            if (!esAdmin) return;
+            const clave = document.getElementById('areaClave').value.trim().toLowerCase();
+            const nombre = document.getElementById('areaNombre').value.trim();
+            const emoji = document.getElementById('areaEmoji').value.trim() || '📚';
+
+            if (!clave || !nombre) { showToast('❌ Completa todos los campos', 'error'); return; }
+            if (areas[clave]) { showToast('❌ Esta clave ya existe', 'error'); return; }
+
+            areas[clave] = { emoji, nombre, problemas: [] };
+            guardarDatos();
+            renderAreas();
+            actualizarEstadisticas();
+            document.getElementById('modalArea').classList.remove('active');
+            showToast(`✅ Área "${nombre}" creada`, 'success');
+        }
+
+        function eliminarArea(clave) {
+            if (!esAdmin) return;
+            if (confirm(`⚠️ ¿Eliminar el área "${areas[clave].nombre}" y TODOS sus problemas?`)) {
+                delete areas[clave];
+                guardarDatos();
+                renderAreas();
+                actualizarEstadisticas();
+                document.getElementById('panelAdmin').classList.remove('active');
+                showToast('🗑️ Área eliminada', 'info');
+            }
+        }
+
+        // ===== GESTIÓN DE ALUMNOS =====
+        function verAlumnos() {
+            if (!esAdmin) return;
+            const panel = document.getElementById('panelAlumnos');
+            panel.classList.add('active');
+            document.getElementById('panelAdmin').classList.remove('active');
+
+            const lista = document.getElementById('alumnosLista');
+            lista.innerHTML = '';
+
+            const nombres = Object.keys(alumnos);
+            if (nombres.length === 0) {
+                lista.innerHTML = `<div style="text-align:center;color:#ccc;padding:40px;">
+                    <i class="fas fa-users" style="font-size:3em;display:block;margin-bottom:12px;"></i>
+                    No hay alumnos registrados
+                </div>`;
+                return;
+            }
+
+            nombres.sort((a, b) => (alumnos[b].puntaje_total || 0) - (alumnos[a].puntaje_total || 0));
+
+            nombres.forEach((nombre, index) => {
+                const data = alumnos[nombre];
+                const div = document.createElement('div');
+                div.className = 'alumno-item';
+                const medallaIcon = ['🥇', '🥈', '🥉'][index] || '';
+                
+                let medallasHtml = '';
+                if (data.medallas && data.medallas.length > 0) {
+                    data.medallas.forEach(m => {
+                        medallasHtml += `<span class="medalla">${m}</span>`;
+                    });
+                }
+
+                div.innerHTML = `
+                    <div class="alumno-info">
+                        <div class="nombre">${medallaIcon} ${nombre}</div>
+                        <div class="detalles">
+                            ⭐ ${data.puntaje_total || 0} pts | 📚 Nivel ${data.nivel || 1} | 🎮 ${data.partidas || 0} partidas
+                            ${data.fecha_registro ? `| 📅 ${data.fecha_registro}` : ''}
+                        </div>
+                        <div class="medallas">${medallasHtml}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-xs btn-warning" onclick="editarAlumno('${nombre}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-xs btn-danger" onclick="eliminarAlumno('${nombre}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                lista.appendChild(div);
+            });
+        }
+
+        function editarAlumno(nombre) {
+            if (!esAdmin) return;
+            const data = alumnos[nombre];
+            if (!data) {
+                showToast('❌ Alumno no encontrado', 'error');
+                return;
+            }
+
+            document.getElementById('editAlumnoNombre').value = nombre;
+            document.getElementById('editAlumnoNuevoNombre').value = nombre;
+            document.getElementById('editAlumnoPuntaje').value = data.puntaje_total || 0;
+            document.getElementById('editAlumnoNivel').value = data.nivel || 1;
+            document.getElementById('editAlumnoPartidas').value = data.partidas || 0;
+            document.getElementById('editAlumnoMedallas').value = (data.medallas || []).join(', ');
+
+            document.getElementById('modalEditarAlumno').classList.add('active');
+        }
+
+        function guardarEdicionAlumno(e) {
+            e.preventDefault();
+            if (!esAdmin) return;
+
+            const nombreOriginal = document.getElementById('editAlumnoNombre').value;
+            const nuevoNombre = document.getElementById('editAlumnoNuevoNombre').value.trim();
+            const puntaje = parseInt(document.getElementById('editAlumnoPuntaje').value) || 0;
+            const nivel = parseInt(document.getElementById('editAlumnoNivel').value) || 1;
+            const partidas = parseInt(document.getElementById('editAlumnoPartidas').value) || 0;
+            const medallasStr = document.getElementById('editAlumnoMedallas').value.trim();
+            const medallas = medallasStr ? medallasStr.split(',').map(s => s.trim()).filter(s => s) : [];
+
+            if (!nuevoNombre) {
+                showToast('❌ Ingresa un nombre válido', 'error');
+                return;
+            }
+
+            const data = alumnos[nombreOriginal];
+            if (!data) {
+                showToast('❌ Alumno no encontrado', 'error');
+                return;
+            }
+
+            if (nombreOriginal !== nuevoNombre) {
+                if (alumnos[nuevoNombre] && nuevoNombre !== nombreOriginal) {
+                    showToast('❌ Ya existe un alumno con ese nombre', 'error');
+                    return;
+                }
+                delete alumnos[nombreOriginal];
+                alumnos[nuevoNombre] = data;
+            }
+
+            alumnos[nuevoNombre].puntaje_total = puntaje;
+            alumnos[nuevoNombre].nivel = nivel;
+            alumnos[nuevoNombre].partidas = partidas;
+            alumnos[nuevoNombre].medallas = medallas;
+
+            guardarAlumnos();
+            actualizarEstadisticas();
+            verAlumnos();
+            document.getElementById('modalEditarAlumno').classList.remove('active');
+            showToast('✅ Alumno actualizado correctamente', 'success');
+        }
+
+        function eliminarAlumno(nombre) {
+            if (!esAdmin) return;
+            if (confirm(`⚠️ ¿Eliminar al alumno "${nombre}" y todos sus datos?`)) {
+                delete alumnos[nombre];
+                guardarAlumnos();
+                actualizarEstadisticas();
+                verAlumnos();
+                showToast(`🗑️ Alumno "${nombre}" eliminado`, 'info');
+            }
+        }
+
+        // ===== UTILIDADES =====
+        function cambiarTipoRespuesta() {
+            const tipo = document.getElementById('problemaTipo').value;
+            document.getElementById('grupoRespuestaNumero').classList.add('hidden');
+            document.getElementById('grupoRespuestaTexto').classList.add('hidden');
+            document.getElementById('grupoRespuestaSeleccion').classList.add('hidden');
+            if (tipo === 'numero') document.getElementById('grupoRespuestaNumero').classList.remove('hidden');
+            else if (tipo === 'texto') document.getElementById('grupoRespuestaTexto').classList.remove('hidden');
+            else if (tipo === 'seleccion') {
+                document.getElementById('grupoRespuestaSeleccion').classList.remove('hidden');
+                actualizarContadorOpciones();
+            }
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.getElementById('problemaArea').disabled = false;
+        }
+
+        // ===== ESTADÍSTICAS =====
+        function actualizarEstadisticas() {
+            const totalProblemas = Object.values(areas).reduce((sum, a) => sum + (a.problemas ? a.problemas.length : 0), 0);
+            document.getElementById('totalProblemas').textContent = totalProblemas;
+            document.getElementById('totalAreas').textContent = Object.keys(areas).length;
+            document.getElementById('totalAlumnos').textContent = Object.keys(alumnos).length;
+            const totalPartidas = Object.values(alumnos).reduce((sum, a) => sum + (a.partidas || 0), 0);
+            document.getElementById('totalPartidas').textContent = totalPartidas;
+        }
+
+        function verEstadisticas() {
+            if (!esAdmin) return;
+            const modal = document.getElementById('modalEstadisticas');
+            modal.classList.add('active');
+
+            const contenido = document.getElementById('contenidoEstadisticas');
+            let html = '<h3 style="margin-bottom:18px; color:#1a472a;">📊 Rendimiento por Área</h3>';
+
+            let totalUsos = 0, totalAciertos = 0;
+            for (let [clave, area] of Object.entries(areas)) {
+                if (!area.problemas || area.problemas.length === 0) continue;
+                const usos = area.problemas.reduce((sum, p) => sum + (p.veces_usado || 0), 0);
+                const aciertos = area.problemas.reduce((sum, p) => sum + (p.aciertos || 0), 0);
+                totalUsos += usos;
+                totalAciertos += aciertos;
+                const efectividad = usos > 0 ? Math.round((aciertos / usos) * 100) : 0;
+                html += `
+                    <div style="background:#f8fafc;padding:16px 20px;border-radius:16px;margin:10px 0;border-left:5px solid #2d8b4e;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;">
+                        <div>
+                            <strong style="color:#1a472a;font-size:1.05em;">${area.emoji} ${area.nombre}</strong>
+                            <div style="font-size:0.85em;color:#888;">${area.problemas.length} problemas</div>
+                        </div>
+                        <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:0.9em;">
+                            <span>📊 Usos: <strong>${usos}</strong></span>
+                            <span>✅ Aciertos: <strong>${aciertos}</strong></span>
+                            <span>🎯 Efectividad: <strong>${efectividad}%</strong></span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += '<h3 style="margin:25px 0 15px; color:#1a472a;">🏅 Ranking de Alumnos</h3>';
+            const topAlumnos = Object.entries(alumnos)
+                .sort((a, b) => (b[1].puntaje_total || 0) - (a[1].puntaje_total || 0))
+                .slice(0, 10);
+
+            if (topAlumnos.length === 0) {
+                html += '<p style="color:#ccc;">No hay alumnos registrados</p>';
+            } else {
+                topAlumnos.forEach(([nombre, datos], i) => {
+                    const medalla = ['🥇', '🥈', '🥉'][i] || `#${i+1}`;
+                    html += `
+                        <div style="background:#f8fafc;padding:14px 20px;border-radius:16px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                            <span style="color:#1a472a;font-weight:700;"><strong>${medalla} ${nombre}</strong> - ${datos.puntaje_total || 0} pts</span>
+                            <span style="font-size:0.85em;color:#888;">
+                                Nivel ${datos.nivel || 1} | ${datos.partidas || 0} partidas
+                                ${datos.medallas?.length > 0 ? '🏷️ ' + datos.medallas.join(', ') : ''}
+                            </span>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `
+                <h3 style="margin:25px 0 15px; color:#1a472a;">📈 Resumen General</h3>
+                <div style="background:#f8fafc;padding:22px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                    <div style="color:#666;"><strong style="color:#1a472a;">📚 Problemas:</strong> ${document.getElementById('totalProblemas').textContent}</div>
+                    <div style="color:#666;"><strong style="color:#1a472a;">📂 Áreas:</strong> ${document.getElementById('totalAreas').textContent}</div>
+                    <div style="color:#666;"><strong style="color:#1a472a;">👨‍🎓 Alumnos:</strong> ${document.getElementById('totalAlumnos').textContent}</div>
+                    <div style="color:#666;"><strong style="color:#1a472a;">🎮 Partidas:</strong> ${document.getElementById('totalPartidas').textContent}</div>
+                    <div style="color:#666; grid-column: span 2;"><strong style="color:#1a472a;">📊 Usos totales:</strong> ${totalUsos}</div>
+                    <div style="color:#666; grid-column: span 2;"><strong style="color:#1a472a;">✅ Aciertos totales:</strong> ${totalAciertos}</div>
+                    <div style="color:#666; grid-column: span 2; padding-top:8px; border-top:2px solid #e2e8f0;">
+                        <strong style="color:#1a472a;">📈 Efectividad general:</strong> 
+                        <span style="font-size:1.3em; font-weight:700; color:#2d8b4e;">${totalUsos > 0 ? Math.round((totalAciertos / totalUsos) * 100) : 0}%</span>
+                    </div>
+                </div>
+            `;
+
+            contenido.innerHTML = html;
+        }
+
+        // ===== EXPORTAR/IMPORTAR =====
+        function exportarDatos() {
+            if (!esAdmin) return;
+            const data = {
+                areas: areas,
+                alumnos: alumnos,
+                institucion: { nombre: "I.E.I.P. N° 18140 - CHOCTA", lema: "Divino Niño Jesús" },
+                fecha_exportacion: new Date().toISOString(),
+                version: "2.1"
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `datos_IEIP_18140_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📥 Datos exportados correctamente', 'success');
+        }
+
+        function importarDatos() {
+            if (!esAdmin) return;
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data.areas) {
+                            if (confirm('⚠️ Esto reemplazará TODOS los datos actuales. ¿Continuar?')) {
+                                areas = data.areas;
+                                guardarDatos();
+                                if (data.alumnos) {
+                                    alumnos = data.alumnos;
+                                    localStorage.setItem('alumnos_aprendizaje', JSON.stringify(alumnos));
+                                }
+                                renderAreas();
+                                actualizarEstadisticas();
+                                document.getElementById('panelAdmin').classList.remove('active');
+                                document.getElementById('panelAlumnos').classList.remove('active');
+                                showToast('✅ Datos importados exitosamente', 'success');
+                            }
+                        } else {
+                            showToast('❌ Archivo no válido', 'error');
+                        }
+                    } catch (err) {
+                        showToast('❌ Error al leer el archivo: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // ============================================================
+        // ===== INICIALIZACIÓN =====
+        // ============================================================
+        window.onload = function() {
+            cargarDatos();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('mainContent').style.display = 'none';
+            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+            }
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.getElementById('problemaArea').disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
